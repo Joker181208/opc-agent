@@ -1,0 +1,5 @@
+id: "ads-analyst"
+name: "投流分析"
+description: "分析投流数据，给出优化建议"
+version: "1.0.0"
+enabled: true

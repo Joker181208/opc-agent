@@ -1,0 +1,5 @@
+id: "report-generator"
+name: "报告生成"
+description: "自动生成复盘报告"
+version: "1.0.0"
+enabled: true

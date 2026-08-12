@@ -1,0 +1,5 @@
+id: "content-creator"
+name: "内容创作"
+description: "帮助创作小红书和抖音的内容"
+version: "1.0.0"
+enabled: true
