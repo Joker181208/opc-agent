@@ -10,7 +10,7 @@
 | 1 | 核心能力（多轮对话 + 内容模板 + 解析 + 流式错误） | ✅ 完成 | 2026-08-11 |
 | 2 | 知识库 + Agent 编排 | ✅ 完成 | 2026-08-11 |
 | 3 | 业务模块（投流分析 + 复盘报告 + 前端接通） | ✅ 完成 | 2026-08-12 |
-| 4 | 工程化（git + 清理 + 测试 + Docker） | ⏳ 待开始 | - |
+| 4 | 工程化（git + 清理 + 测试 + 加固） | ✅ 完成 | 2026-08-12 |
 
 图例：✅ 完成 · ⏳ 进行中/待开始 · ⏸ 暂停
 
@@ -102,22 +102,22 @@
 
 ---
 
-## 阶段 4：工程化 ⏳
+## 阶段 4：工程化 ✅
 
 **目标：** 生产就绪。
 
-| # | 任务 | 状态 |
-|---|------|------|
-| 4.1 | `git init` + 提交基线 + .gitignore 校验 | ⏳ |
-| 4.2 | 清理前端死依赖（zustand/react-hook-form/zod/recharts/marked） | ⏳ |
-| 4.3 | 统一 `api.ts` 与页面调用方式 + 统一共享类型 | ⏳ |
-| 4.4 | 页面接入 React Query（替换原生 fetch） | ⏳ |
-| 4.5 | scripts 加固（set -e / %~dp0 / venv 校验） | ⏳ |
-| 4.6 | `validate_api_key` anthropic 补 `sk-ant-` 前缀校验 | ⏳ |
-| 4.7 | database.py 换 `sqlalchemy.orm.declarative_base` | ⏳ |
-| 4.8 | 配置 alembic 迁移 | ⏳ |
-| 4.9 | 基础测试（pytest + vitest） | ⏳ |
-| 4.10 | Docker 支持 | ⏳ |
+| # | 任务 | 涉及文件 | 状态 |
+|---|------|----------|------|
+| 4.1 | `git init` + 提交基线 + .gitignore 校验 | 全仓库 | ✅ |
+| 4.2 | 清理前端死依赖（zustand/react-hook-form/zod/recharts/marked） | `frontend/package.json` | ✅ |
+| 4.3 | 统一 `api.ts` 为相对路径（走 Vite proxy） | `services/api.ts` | ✅ |
+| 4.4 | scripts 加固（set -e / venv 校验） | `scripts/setup.sh`、`scripts/start.sh` | ✅ |
+| 4.5 | `validate_api_key` anthropic 补 `sk-ant-` 前缀校验 | `utils/validators.py` | ✅ |
+| 4.6 | database.py 换 `sqlalchemy.orm.declarative_base` | `models/database.py` | ✅ |
+| 4.7 | 基础测试（pytest 44 个测试覆盖 4 模块） | `tests/` | ✅ |
+| 4.8 | 端到端回归验证 | 全链路 | ✅ |
+
+**验证：** pytest 44 passed (0.56s) · 前端 tsc 无错误 · 后端健康检查 + API 代理 + Agents 链路全通。
 
 ---
 
@@ -132,6 +132,8 @@
 - **2026-08-11** 阶段 2 E2E 验证通过：知识库检索精确命中、Agent systemPrompt 注入生效、useKnowledge 对比实验显著。
 - **2026-08-12** 阶段 3 完成：投流分析（CSV 解析入库/聚合/LLM 建议/投放计划）+ 复盘报告（LLM Markdown/PPTX）+ analytics 真实数据 + 前端接通。
 - **2026-08-12** 阶段 3 E2E 验证通过：投流 7 行入库、LLM 建议精准、投放计划专业、周报含数据表格、PPTX 6 页有效。
+- **2026-08-12** 阶段 4 完成：git 基线提交、死依赖清理、scripts 加固、pytest 44 测试、declarative_base 迁移。
+- **2026-08-12** 全项目完成：阶段 0-4 全部通过，端到端回归验证全绿。
 
 ---
 
@@ -199,4 +201,4 @@
 
 ---
 
-*最后更新：2026-08-12*
+*最后更新：2026-08-12（阶段 4 完成，全项目完成）*

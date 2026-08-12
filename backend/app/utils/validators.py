@@ -18,8 +18,8 @@ def validate_api_key(api_key: Optional[str], provider: str = "anthropic") -> boo
         return False
 
     if provider == "anthropic":
-        # Anthropic Key 通常以 sk-ant- 开头
-        return len(api_key) > 20
+        # Anthropic Key 以 sk-ant- 开头
+        return api_key.startswith("sk-ant-") and len(api_key) > 20
     elif provider == "openai":
         # OpenAI Key 通常以 sk- 开头
         return api_key.startswith("sk-") and len(api_key) > 20

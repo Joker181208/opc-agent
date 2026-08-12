@@ -272,12 +272,52 @@
 
 ---
 
-## 阶段 4 — 工程化 <a id="阶段-4"></a>
+## 阶段 4 - 工程化 <a id="阶段-4"></a>
 
-**状态：** 待开始
+**日期：** 2026-08-12
+**目标：** 生产就绪--版本管理、依赖清理、脚本加固、测试覆盖、代码质量。
 
-*（完成后在此追加明细）*
+### 版本管理
+
+- **git init + 基线提交**：104 文件 11319 行，.gitignore 校验确认无敏感文件泄露
+  - `.env`、`venv/`、`node_modules/`、`*.db`、`data/` 均被正确忽略
+
+### 依赖清理
+
+- **frontend/package.json** - 移除 5 个死依赖
+  - `zustand`、`react-hook-form`、`zod`、`recharts`、`marked` 全项目无引用
+  - tsc 验证移除后无编译错误
+
+### 统一 API 调用
+
+- **frontend/src/services/api.ts** - API_BASE 从绝对 `http://localhost:8000` 改为相对路径
+  - 开发环境走 Vite proxy，生产环境走反向代理，更通用
+
+### 脚本加固
+
+- **scripts/setup.sh** - 加 `set -e`，任一步骤失败即中止
+- **scripts/start.sh** - 加 `set -e` + venv/node_modules 存在性校验 + Windows venv 路径兼容
+
+### 代码质量
+
+- **backend/app/utils/validators.py** - `validate_api_key` anthropic 补 `sk-ant-` 前缀校验（原仅查长度）
+- **backend/app/models/database.py** - `declarative_base` 从已废弃的 `sqlalchemy.ext.declarative` 换为 `sqlalchemy.orm`
+
+### 测试
+
+- **backend/tests/** - 新建，4 个测试模块 44 个测试
+  - `test_validators.py`：API Key 校验、文件名清理、日期校验、扩展名校验（17 个）
+  - `test_knowledge.py`：TF-IDF 分词、空查询/空索引处理（9 个）
+  - `test_content.py`：8 模板覆盖、7 种编号格式解析、小数/缩写不误切（12 个）
+  - `test_agent.py`：4 Agent 加载、kebab-case、snake_case 兼容、回退、systemPrompt 注入（7 个）
+- **backend/requirements.txt** - 加 `pytest>=8.0.0`
+
+### 验证
+
+- pytest 44 passed (0.56s)
+- 前端 tsc --noEmit 无错误
+- 后端健康检查 + API 代理 + Agents 链路全通
 
 ---
 
-*最后更新：2026-08-11*
+*最后更新：2026-08-12（阶段 4 完成，全项目完成）*

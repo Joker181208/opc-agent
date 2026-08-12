@@ -1,13 +1,30 @@
 #!/bin/bash
+set -e
 
 echo "===================================="
 echo "新媒体运营 OPC 智能体 - 启动"
 echo "===================================="
 echo
 
+# 校验 venv 是否存在
+if [ ! -f "backend/venv/bin/activate" ] && [ ! -f "backend/venv/Scripts/activate" ]; then
+    echo "错误：backend/venv 不存在，请先运行 bash scripts/setup.sh"
+    exit 1
+fi
+
+# 校验 node_modules 是否存在
+if [ ! -d "frontend/node_modules" ]; then
+    echo "错误：frontend/node_modules 不存在，请先运行 bash scripts/setup.sh"
+    exit 1
+fi
+
 echo "正在启动后端服务..."
 cd backend
-source venv/bin/activate
+if [ -f "venv/bin/activate" ]; then
+    source venv/bin/activate
+elif [ -f "venv/Scripts/activate" ]; then
+    source venv/Scripts/activate
+fi
 python main.py &
 BACKEND_PID=$!
 cd ..

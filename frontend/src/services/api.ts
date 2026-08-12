@@ -1,4 +1,5 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000'
+// 统一使用相对路径，开发环境走 Vite proxy（/api -> :8000），生产环境走反向代理
+const API_BASE = import.meta.env.VITE_API_BASE_URL || ''
 
 export async function fetchApi<T>(
   path: string,

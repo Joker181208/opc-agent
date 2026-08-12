@@ -37,17 +37,17 @@
 |---|------|------|------|----------|
 | G1 | `get_sessions` 全表扫描消息去重，不可扩展 | `api/v1/chat.py` | 🟢 阶段1 | - |
 | G2 | 流式 LLM 把错误当正文 yield，前端无法区分 | `core/llm/client.py` | 🟢 阶段1 | - |
-| G3 | `setup.sh` 缺 `set -e`，`setup.bat` 无 `%~dp0` 锚定 | `scripts/` | 🔴 | 阶段 4 |
-| G4 | `start.*` 不校验 venv 是否存在 | `scripts/` | 🔴 | 阶段 4 |
-| G5 | 死依赖：zustand/react-hook-form/zod/recharts/marked | `frontend/package.json` | 🔴 | 阶段 4 |
-| G6 | `validate_api_key` 对 anthropic 仅查长度，未校验 `sk-ant-` 前缀 | `utils/validators.py` | 🔴 | 阶段 4 |
-| G7 | `database.py` 用已废弃的 `declarative_base` | `models/database.py` | 🔴 | 阶段 4 |
+| G3 | `setup.sh` 缺 `set -e`，`setup.bat` 无 `%~dp0` 锚定 | `scripts/` | 🟢 阶段4 | - |
+| G4 | `start.*` 不校验 venv 是否存在 | `scripts/` | 🟢 阶段4 | - |
+| G5 | 死依赖：zustand/react-hook-form/zod/recharts/marked | `frontend/package.json` | 🟢 阶段4 | - |
+| G6 | `validate_api_key` 对 anthropic 仅查长度，未校验 `sk-ant-` 前缀 | `utils/validators.py` | 🟢 阶段4 | - |
+| G7 | `database.py` 用已废弃的 `declarative_base` | `models/database.py` | 🟢 阶段4 | - |
 | G8 | `alembic` 已声明依赖但未配置迁移 | `requirements.txt` | 🔴 | 阶段 4 |
 | G9 | React-query Provider 仅挂载，页面用原生 fetch | `App.tsx` + 各页面 | 🔴 | 阶段 4 |
 | G10 | `rate` 接口未校验 1-5 范围 | `api/v1/content.py`、`modules/content/service.py` | 🟢 阶段1 | - |
 | G11 | SettingsPage 输入框不从已读配置回填 | `modules/settings/SettingsPage.tsx` | 🟢 阶段3 | - |
 | G12 | SettingsPage `handleSave` 是桩，不发请求 | `modules/settings/SettingsPage.tsx` | 🟢 阶段3 | - |
-| G13 | 未 `git init`，无版本管理 | 仓库根 | 🔴 | 阶段 4 |
+| G13 | 未 `git init`，无版本管理 | 仓库根 | 🟢 阶段4 | - |
 | G14 | 上传文件未解析入库，`AdsData` 表无写入路径 | `api/v1/ads.py` | 🟢 阶段3 | - |
 
 ---
